@@ -1,0 +1,38 @@
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    text-align: center;
+}
+
+.container {
+    margin-top: 60px;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+form {
+    margin: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #2ecc71;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #27ae60;
+}
+
+.result {
+    margin-top: 20px;
+    background: white;
+    display: inline-block;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #ccc;
+}

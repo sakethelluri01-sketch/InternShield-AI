@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>InternShield AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>InternShield AI</h1>
+    <p>Upload your offer letter PDF for scam analysis</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="pdf_file" accept=".pdf" required>
+        <button type="submit">Analyze PDF</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Result</h2>
+
+        {% if result is mapping %}
+            <p><b>Status:</b> {{ result.status }}</p>
+            <p><b>Risk Level:</b> {{ result.risk_level }}</p>
+            <p><b>Message:</b> {{ result.message }}</p>
+
+            {% if result.keywords %}
+                <p><b>Detected Keywords:</b> {{ result.keywords }}</p>
+            {% endif %}
+
+            {% if result.reasons %}
+                <h3>Reasons</h3>
+                <ul>
+                    {% for reason in result.reasons %}
+                        <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+        {% else %}
+            <p>{{ result }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
